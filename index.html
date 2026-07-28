@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Alsa Office — the virtual HQ your team walks into</title>
+<meta name="description" content="Alsa Office by Alsatronix is a living virtual headquarters. See who is around, step into a room, and share the same space in crisp 2D or immersive 3D." />
+<meta name="theme-color" content="#08070a" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+  <!-- ── the 3D stage ─────────────────────────────────────────────── -->
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="stage__fallback" aria-hidden="true"></div>
+    <div class="stage__grade" aria-hidden="true"></div>
+    <div class="stage__grain" aria-hidden="true"></div>
+  </div>
+
+  <!-- ── the single slide ─────────────────────────────────────────── -->
+  <div class="shell">
+
+    <header class="nav" data-reveal="1">
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#">Spaces</a>
+        <a href="#">Presence</a>
+        <a href="#">Security</a>
+        <a href="#">Pricing</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a class="link-quiet" href="#">Sign in</a>
+        <a class="btn btn--ghost" href="#">Request access</a>
+      </div>
+    </header>
+
+    <main class="hero">
+      <h1 class="title" data-reveal="2">Alsa Office</h1>
+
+      <div class="cta" data-reveal="3">
+        <a class="btn btn--solid" href="#">
+          Enter the demo office
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M6.6 5.6 10.6 8l-4 2.4z" fill="currentColor"/></svg>
+          90-second walkthrough
+        </a>
+      </div>
+    </main>
+
+    <footer class="dock">
+      <div class="presence" data-reveal="4">
+        <div class="presence__stack" aria-hidden="true">
+          <span style="--c1:#ffb057;--c2:#ff6a3d">KM</span>
+          <span style="--c1:#7ad9ff;--c2:#5b8cff">AR</span>
+          <span style="--c1:#c08bff;--c2:#ff5c9b">JD</span>
+          <span style="--c1:#8fe3c2;--c2:#3fb7a1">SV</span>
+          <span class="presence__more">+5</span>
+        </div>
+        <p class="presence__text">
+          <span class="pulse"></span>
+          <b>9 teammates</b> in the Atrium right now
+        </p>
+      </div>
+
+      <div class="viewswitch" data-reveal="4">
+        <span class="viewswitch__hint">View</span>
+        <div class="toggle" id="toggle" role="group" aria-label="Switch between 2D and 3D view">
+          <span class="toggle__thumb" aria-hidden="true"></span>
+          <button type="button" data-mode="2d" aria-pressed="false">2D</button>
+          <button type="button" data-mode="3d" aria-pressed="true">3D</button>
+        </div>
+      </div>
+
+      <ul class="specs" data-reveal="5">
+        <li>Spatial audio under 40&nbsp;ms</li>
+        <li>Zero installs — pure browser</li>
+        <li>SOC&nbsp;2 Type&nbsp;II</li>
+      </ul>
+    </footer>
+
+  </div>
+
+  <!-- ── entrance loader ──────────────────────────────────────────── -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__core" aria-hidden="true">
+      <span class="loader__halo"></span>
+      <span class="loader__arc"></span>
+      <span class="loader__bead"></span>
+    </div>
+    <p class="loader__text">
+      Entering virtual office<span class="loader__dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>
+    </p>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
